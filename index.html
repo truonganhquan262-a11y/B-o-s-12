@@ -1,57 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Redirecting...</title>
+  <title>Plant vs. Brainrots – Tài liệu thiết kế Roblox</title>
   <link rel="stylesheet" href="Style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>Redirecting. Please wait...</h1>
-  <a id="play-button">Click here if you haven't been redirected</a>
-  <video id="video" controls height="0" width="0">
-    <source src="Sources/Video.mp4" type="video/mp4">
-    Woops! Your browser is too stupid to handle my magnificent video!
-  </video>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Plant vs. Brainrots</h1>
+      <p>Ý tưởng game Roblox dạng thủ thành hợp tác, kết hợp nét vui nhộn của meme "Brainrot" với lối chơi chiến thuật đặt cây quen thuộc.</p>
+      <a class="primary-button" href="#overview">Khám phá bản thiết kế</a>
+      <a class="secondary-button" href="docs/GameDesign.md">Xem tài liệu chi tiết</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="plant">🌱</div>
+      <div class="brainrot">🧠</div>
+      <div class="sparkle">✨</div>
+    </div>
+  </header>
 
-  <script>
-    const playButton = document.getElementById('play-button');
-    const videoElement = document.getElementById('video');
+  <main>
+    <section id="overview" class="card-grid">
+      <article class="card">
+        <h2>Trải nghiệm cốt lõi</h2>
+        <p>Người chơi phối hợp bảo vệ căn cứ qua các đợt tấn công của Brainrots. Đặt cây, nâng cấp, kích hoạt bẫy bản đồ và hạ boss theo chu kỳ 5 wave.</p>
+      </article>
+      <article class="card">
+        <h2>Tiến trình &amp; Kinh tế</h2>
+        <p>Thu thập Sun Bits trong trận để mua cây mới. Hoàn thành trận mở khóa Seed Pack, skin và emote. Có hệ thống prestige với thưởng mỹ phẩm độc quyền.</p>
+      </article>
+      <article class="card">
+        <h2>Chế độ hợp tác</h2>
+        <p>3 vai trò chính: Gardener đặt cây, Support DJ buff âm thanh, Map Specialist kích hoạt tương tác bản đồ. Emote phối hợp cho thêm tài nguyên.</p>
+      </article>
+      <article class="card">
+        <h2>Bản đồ nổi bật</h2>
+        <ul>
+          <li>Suburban Scrollfeed – sân vườn kèm billboard meme.</li>
+          <li>Neon Nightclub – sàn nhảy cyber với ánh sáng động.</li>
+          <li>Gloomy Basement – tầng hầm tối với Brainrot hù dọa.</li>
+        </ul>
+      </article>
+    </section>
 
-    playButton.addEventListener('click', () => {
-      videoElement.play();
+    <section class="section" id="systems">
+      <div class="section-text">
+        <h2>Hệ thống chiến đấu</h2>
+        <p>Các lane sử dụng <code>PathfindingService</code> để Brainrots tránh vật cản. Mỗi Plant là module Lua với các phương thức <code>Init</code>, <code>OnWaveStart</code>, <code>Attack</code>. Brainrots dùng <code>CollectionService</code> để đánh dấu hành vi: Walker, Jumper, Shielded, Boss.</p>
+      </div>
+      <pre class="code-block"><code>-- Ví dụ module Plant cơ bản (Lua)
+local Plant = {}
 
-      videoElement.addEventListener('pause', () => {
-        videoElement.play();
-      });
-      
-      videoElement.addEventListener('ended', () => {
-        alert('Get jumpscared, nerd!');
-        window.location.href = 'index.html';
-      });
+function Plant:Init(config)
+    self.Range = config.Range
+    self.Damage = config.Damage
+    self.AttackCooldown = config.AttackCooldown
+end
 
-      // Add an event listener to handle fullscreen exit (optional)
-      document.addEventListener('fullscreenchange', () => {
-        if (!document.fullscreenElement) {
-          requestFullscreen(); // Re-enter fullscreen
-        }
-      });
+function Plant:OnWaveStart(waveNumber, battlefield)
+    self.TargetSelector = battlefield:GetTargetSelector(self.Range)
+end
 
-      requestFullscreen();
-    });
+function Plant:Attack()
+    local target = self.TargetSelector:GetClosest()
+    if not target then return end
+    target:ApplyDamage(self.Damage)
+    battlefield:EmitEffect("LeafBurst", self.Instance.Position)
+end
 
-    function requestFullscreen() {
-      if (videoElement.requestFullscreen) {
-        videoElement.requestFullscreen();
-      } else if (videoElement.webkitRequestFullscreen) {
-        videoElement.webkitRequestFullscreen();
-      } else if (videoElement.msRequestFullscreen) {
-        videoElement.msRequestFullscreen();
-      } else if (videoElement.mozRequestFullScreen) {
-        videoElement.mozRequestFullScreen();
-      }
-    }
-  </script>
+return Plant</code></pre>
+    </section>
+
+    <section class="section" id="tech">
+      <div class="section-text">
+        <h2>Kiến trúc kỹ thuật</h2>
+        <p>Server quản lý wave, sát thương, chống gian lận; client xử lý hiển thị và giao diện. Giao tiếp qua <code>RemoteEvent</code> <strong>PlacePlant</strong>, <strong>UpgradePlant</strong>, <strong>TriggerTrap</strong>. Dữ liệu người chơi lưu bằng <code>DataStoreService</code> với bản sao dự phòng leaderboard.</p>
+      </div>
+      <div class="section-text">
+        <h3>Các mốc phát triển</h3>
+        <ol>
+          <li>Prototype đặt lane và di chuyển Brainrot với asset tạm.</li>
+          <li>Thêm 3 Plant &amp; 3 Brainrot đầu tiên, UI cơ bản.</li>
+          <li>Tích hợp kinh tế, nâng cấp, thử nghiệm nhiều người chơi.</li>
+          <li>Hoàn thiện dữ liệu, sự kiện, âm thanh và live ops.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="monetization">
+      <h2>Monetization &amp; Live Ops</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Gamepass</h3>
+          <p>Skin Plant cao cấp, vai trò Support DJ, tăng sản lượng Sun Bits.</p>
+        </article>
+        <article class="card">
+          <h3>Dev Product</h3>
+          <p>Bom nổ quét Brainrot, gói Sun Bits tức thời, emote hiếm.</p>
+        </article>
+        <article class="card">
+          <h3>Season Pass</h3>
+          <p>Chu kỳ 8 tuần với Brainrot &amp; Plant chủ đề riêng, nhiệm vụ hàng ngày.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <h2>Nhân sự đề xuất</h2>
+      <ul class="role-list">
+        <li><strong>Game Designer:</strong> Cân bằng, flow bản đồ.</li>
+        <li><strong>Programmer:</strong> Script, dịch vụ, lưu trữ dữ liệu.</li>
+        <li><strong>Artist/Animator:</strong> Model Plant &amp; Brainrot, VFX.</li>
+        <li><strong>Sound Designer:</strong> Nhạc, voice line, hiệu ứng.</li>
+        <li><strong>Community Manager:</strong> Sự kiện, phản hồi người chơi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Tài liệu khởi đầu cho dự án Roblox Plant vs. Brainrots. Cập nhật thường xuyên dựa trên phản hồi thử nghiệm.</p>
+  </footer>
 </body>
 </html>

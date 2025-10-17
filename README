@@ -1,28 +1,19 @@
-# What is this?
-This is a website base to jumpscare your friends! Just customise the jumpscare and make a website from it using GitHub's pages feature!
-See an example here: https://dormaric000.github.io/Redirect/
+# Plant vs. Brainrots Roblox Design Kit
 
-# How do I jumpscare my friends
-It's simple! Just follow these steps.
+Tài nguyên này giúp bạn khởi đầu dự án Roblox lấy cảm hứng từ lối chơi thủ thành lane-based như "Plant vs. Brainrots". Repo bao gồm:
 
-## Creating the repository
-1. Click 'Use this template' > 'Create a new repository'
-2. Fill in all the fields marked with a *. (name, owner, template, etc...)
-3. Make the repository PUBLIC. Making it private won't allow you to use GitHub Pages
-4. Create the repository
+- **Website giới thiệu** (`index.html`, `Style.css`): tổng quan ý tưởng, hệ thống gameplay, monetization và nhân sự.
+- **Tài liệu chi tiết** (`docs/GameDesign.md`): bản thiết kế chi tiết với loop gameplay, tiến trình, UX, kiến trúc kỹ thuật và roadmap.
+- **Mẫu script Roblox** (`Sources/RobloxScripts`): khung `WaveController`, `PlantRegistry` và module Plant mẫu để bạn tích hợp trong Studio.
 
-## Uploading the jumpscare
-1. Go to the Sources folder
-2. Upload a video (Note: Video must be named "Video.mp4" and have the .mp4 format)
+## Cách sử dụng
+1. Mở tài liệu trong `docs/GameDesign.md` để nắm tổng thể.
+2. Import các script trong `Sources/RobloxScripts` vào Roblox Studio (ví dụ: `ServerScriptService/WaveController`, `ServerStorage/PlantRegistry`).
+3. Tùy biến thêm plant, Brainrot, bản đồ và UI theo nhu cầu của team.
+4. Dùng website tĩnh này làm landing page giới thiệu dự án cho cộng đồng hoặc nhà đầu tư.
 
-## Making it a webpage
-1. Click settings at the top
-2. Click pages on the left
-3. Under Branch click on 'None' and then 'main'
-4. Click 'Save'
-For more info check out this tutorial https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## Xem trước
+Bạn có thể mở `index.html` trực tiếp trong trình duyệt hoặc deploy với GitHub Pages để trình bày ý tưởng.
 
-Enjoy jumpscaring your friends!
-
-# Credits
-Jumpscare comes from Pizza Tower. All rights for the jumpscare go to the Pizza Tower Team.
+## Giấy phép
+Phân phối theo giấy phép MIT (xem file `LICENSE`). Bạn tự chịu trách nhiệm với tài sản trí tuệ liên quan đến meme/âm nhạc sử dụng trong game.
